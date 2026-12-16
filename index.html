@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>لعبة صغيرة ليكي</title>
+<meta property="og:title" content="لعبة صغيرة ليكي">
+<meta property="og:description" content="مفيش وقت ولا خسارة. ثلاث ليفلات سهلة بالدوس، وفي الآخر رسالة.">
+<style>
+:root{
+  --ink:#4d3533;
+  --ink-2:rgba(77,53,51,.7);
+  --hairline:rgba(77,53,51,.1);
+  --page:#fdfcfb;
+  --yellow:#e9b949;
+  --yellow-deep:#c9a227;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--page);color:var(--ink)}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-text-size-adjust:100%;
+  padding:0 0 24px;
+}
+.page{max-width:520px;margin:0 auto;padding:34px 18px 0}
+.head h1{margin:0 0 6px;font-size:27px;line-height:1.7;font-weight:500;letter-spacing:-.01em;
+  font-family:"Noto Naskh Arabic","SF Arabic","Geeza Pro","Times New Roman",serif}
+.head .fact{margin:0;font-size:12.5px;color:var(--ink-2)}
+.head .intro{margin:14px 0 18px;font-size:14.5px;line-height:1.95;color:var(--ink-2)}
+.top-flowers{display:flex;gap:10px;justify-content:center;padding:2px 0 14px}
+
+.panel{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  min-height:400px;padding:20px 16px 22px;border-radius:22px;background:#fbf7f1;text-align:center}
+.steps{display:flex;align-items:center;justify-content:center;gap:6px;height:8px;margin-bottom:2px}
+.dot{width:8px;height:8px;border-radius:999px;background:#e3ddd6;transition:all .16s ease}
+.dot.passed{background:var(--yellow)}
+.dot.current{width:20px;background:var(--yellow-deep)}
+.label{margin:0;font-size:12px;color:var(--ink-2)}
+.title{margin:0;font-size:22px;line-height:1.65;font-weight:400;letter-spacing:-.02em;color:var(--ink);
+  font-family:"Noto Naskh Arabic","SF Arabic","Geeza Pro","Times New Roman",serif}
+.handle{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.14em;color:var(--ink-2)}
+.text{margin:0;max-width:300px;font-size:14.5px;line-height:1.9;color:var(--ink-2)}
+.flowers{display:flex;align-items:center;justify-content:center;gap:10px}
+.flowers.big{gap:16px;padding:14px 0 6px}
+.cta{margin-top:8px;min-height:48px;padding:0 30px;border:0;border-radius:999px;background:var(--yellow);color:#251f21;
+  font-family:inherit;font-size:16px;cursor:pointer}
+.cta:active{background:#d9a93a}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;max-width:320px;margin-top:6px}
+.tile{aspect-ratio:1;display:grid;place-items:center;padding:0;border:1px solid var(--hairline);border-radius:16px;
+  background:#fff;cursor:pointer;transition:transform .12s ease,border-color .12s ease,background .12s ease}
+.tile:active{transform:scale(.96)}
+.tile.has-rose{background:#fffdf6}
+.tile.picked{border-color:var(--yellow);background:#fdf3d9}
+.tiny-dot{width:8px;height:8px;border-radius:999px;background:#e8e2db}
+.count{margin:4px 0 0;font-size:13px;color:var(--ink-2)}
+.card{aspect-ratio:1;display:grid;place-items:center;padding:0;border:1px solid var(--hairline);border-radius:16px;
+  background:#fff;cursor:pointer;transition:transform .12s ease,background .14s ease,border-color .14s ease}
+.card:active{transform:scale(.96)}
+.card.up{background:#fffdf6;border-color:#eadfc6}
+.card.matched{border-color:var(--yellow);background:#fdf3d9}
+.back{width:22px;height:22px;border-radius:999px;background:#251f21}
+.bloom{border:1px dashed #e3d9c6;border-radius:999px;background:transparent;padding:14px;margin-top:6px;cursor:pointer;line-height:0;
+  transition:transform .14s ease,border-color .14s ease}
+.bloom:active{border-color:var(--yellow);transform:scale(.94)}
+.word{margin:0;min-height:26px;font-size:18px;color:var(--ink)}
+.done-label{margin:26px 0 2px;font-size:12.5px;color:var(--ink-2);text-align:center}
+.done-heading{margin:0 0 12px;font-size:22px;line-height:1.6;font-weight:500;text-align:center;
+  font-family:"Noto Naskh Arabic","SF Arabic","Geeza Pro","Times New Roman",serif}
+.letter{border:1px solid var(--hairline);border-inline-start:4px solid var(--yellow);border-radius:16px;background:#fffdf7;
+  padding:18px 16px 8px}
+.letter p{margin:0 0 12px;font-size:15.5px;line-height:2;color:var(--ink)}
+.letter .to{font-size:18px}
+.letter .sign{color:var(--ink-2);margin-bottom:4px}
+.ps{margin:0;font-size:14.5px;line-height:1.95;color:var(--ink-2);text-align:center}
+.reset{margin:14px auto 0;display:block;min-height:44px;padding:0 18px;border:1px solid var(--hairline);border-radius:999px;
+  background:transparent;color:var(--ink-2);font-family:inherit;font-size:14px;cursor:pointer}
+@media (min-width:768px){
+  .panel{min-height:440px;padding:26px 24px 28px;border-radius:26px}
+  .title{font-size:25px}
+  .text{font-size:15px;max-width:380px}
+  .grid{max-width:360px;gap:10px}
+  .letter{padding:24px 24px 12px}
+  .letter p{font-size:16.5px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="head">
+    <h1>لعبة صغيرة ليكي</h1>
+    <p class="fact">من يوسف، 3 ليفلات</p>
+    <p class="intro">مفيش وقت ولا خسارة. ثلاث ليفلات سهلة بالدوس، وفي الآخر رسالة.</p>
+  </div>
+  <div class="top-flowers" aria-hidden="true" id="top-flowers"></div>
+  <div id="stage"></div>
+</div>
+<script>
+const COPY = {
+  start: { title:'أهلاً يا ڤانا', handle:'Vana', text:'ثلاث ليفلات صغيرة، مش هياخدوا منك دقيقة. مفيش وقت، ومفيش حاجة تخسريها.', cta:'يلا نبدأ' },
+  l1: { label:'الليفل الأول', title:'لمّي خمس وردات', text:'فيه ورد مستخبي في الشبكة. دوّسي على كل وردة تلاقيها.', counter:'من 5', done:'خدتي الخمسة كلهم' },
+  l2: { label:'الليفل التاني', title:'وصّلي كل شكل لشبهه', text:'افتحي كرتين في المرة. لو شبه بعض بيفضلوا مفتوحين.', counter:'من 3 أزواج' },
+  l3: { label:'الليفل التالت', title:'خلّي الوردة تتفتح', text:'دوسي على الوردة خمس مرات، وشوفي بتفتح على إيه.', closed:'لسه مقفولة', counter:'من 5',
+        words:['آسف','بجد','مش هبرر','انتي مهمة عندي','يلا نتكلم'] },
+  done: { label:'خلصتي اللعبة، تلاتة من تلاتة', heading:'الرسالة', to:'ڤانا،',
+    letter:[
+      'انا اسف ياحبيبتي انتي بجد اغلى حد في حياتي كلها انا بجد حياتي كلها هو انتي انا اسف على خيانتي و اني وجعتك و حسستك اني مش بحترمك بس انا بأمانة بحبك اوي يافانا انتي احسن حاجه حصلتلي في حياتي كلها',
+      'سامحيني علشان خاطري يافانا انا بجد اتعلمت و ندمت و بعد كدة هفكر في اي حاجه هعملها مليون مرة علشان اتأكد انها مش هتضايقك',
+      'انا اسف بأمانة يافانا حقك عليا من كل اللي انا عملته ده'
+    ],
+    sign:'يوسف',
+    postscript:'انا بأمانة اتعلمت يافانا و خوفت على علاقتنا اوي انها تخلص بأمانة بجد هعمل اي حاجه علشان اعرف اتغير و مزعلكيش تاني ابدا إن شاءالله 🫂',
+    reset:'من الأول' }
+};
+const SVG = {
+  flower: (size, petals) => {
+    const angles = [0,60,120,180,240,300].slice(0, petals === undefined ? 6 : petals);
+    let g = '';
+    for (const a of angles) g += '<ellipse cx="12" cy="6.4" rx="3.1" ry="5.2" transform="rotate(' + a + ' 12 12)"/>';
+    return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" role="img" aria-label="وردة صفراء" focusable="false">' +
+      '<g fill="#e9b949">' + g + '</g><circle cx="12" cy="12" r="3.1" fill="#c9a227"/></svg>';
+  },
+  star: (size) => '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" role="img" aria-label="نجمة" focusable="false"><path d="M12 2.6l2.7 5.9 6.4.7-4.8 4.3 1.3 6.3L12 16.6l-5.6 3.2 1.3-6.3L2.9 9.2l6.4-.7z" fill="#c9a227"/></svg>',
+  moon: (size) => '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" role="img" aria-label="هلال" focusable="false"><path d="M15.6 3.1a9 9 0 1 0 5.3 12.3A7.2 7.2 0 0 1 15.6 3.1z" fill="#73a89a"/></svg>'
+};
+const CARDS = [ {k:'rose',l:'وردة'},{k:'rose',l:'وردة'},{k:'star',l:'نجمة'},{k:'star',l:'نجمة'},{k:'moon',l:'هلال'},{k:'moon',l:'هلال'} ];
+function shuffle(a){ const c = a.slice(); for (let i=c.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=c[i]; c[i]=c[j]; c[j]=t; } return c; }
+function glyph(k){ return k==='star'?SVG.star(30):(k==='moon'?SVG.moon(30):SVG.flower(30)); }
+const S = { stage:'start', round:0, roseTiles:[], picked:[], open:[], matched:[], taps:0, timer:null };
+const el = document.getElementById('stage');
+const topFlowers = document.getElementById('top-flowers');
+topFlowers.innerHTML = SVG.flower(22) + SVG.flower(22) + SVG.flower(22);
+
+function steps(){
+  const cur = S.stage;
+  const passed = (n) => cur==='done' || (cur==='l2' && n===1) || (cur==='l3' && n<=2);
+  let out = '<div class="steps" aria-hidden="true">';
+  for (let n=1;n<=3;n++){
+    const cls = 'dot' + (cur==='l'+n ? ' current':'') + (passed(n) ? ' passed':'');
+    out += '<span class="'+cls+'"></span>';
+  }
+  return out + '</div>';
+}
+function render(){
+  if (S.stage==='start'){
+    el.innerHTML = '<div class="panel"><div class="flowers" aria-hidden="true">' + SVG.flower(38)+SVG.flower(38)+SVG.flower(38) + '</div>'
+      + '<h2 class="title">' + COPY.start.title + '</h2>'
+      + '<p class="handle" dir="ltr">' + COPY.start.handle + '</p>'
+      + '<p class="text">' + COPY.start.text + '</p>'
+      + '<button type="button" class="cta" id="go">' + COPY.start.cta + '</button></div>';
+    document.getElementById('go').onclick = () => { S.stage='l1'; S.roseTiles = shuffle([0,1,2,3,4,5,6,7,8]).slice(0,5); render(); };
+    return;
+  }
+  if (S.stage==='l1'){
+    let tiles = '';
+    for (let i=0;i<9;i++){
+      const has = S.roseTiles.indexOf(i)>=0, picked = S.picked.indexOf(i)>=0;
+      const cls = 'tile' + (has?' has-rose':'') + (picked?' picked':'');
+      const lab = has ? (picked?'وردة اتلمت':'وردة') : 'فاضي';
+      tiles += '<button type="button" class="'+cls+'" data-i="'+i+'" aria-label="'+lab+'">' + (has?SVG.flower(30):'<span class="tiny-dot"></span>') + '</button>';
+    }
+    el.innerHTML = '<div class="panel">' + steps()
+      + '<p class="label">' + COPY.l1.label + '</p>'
+      + '<h2 class="title">' + COPY.l1.title + '</h2>'
+      + '<p class="text">' + COPY.l1.text + '</p>'
+      + '<div class="grid">' + tiles + '</div>'
+      + '<p class="count" aria-live="polite">' + (S.picked.length===5 ? COPY.l1.done : (S.picked.length + ' ' + COPY.l1.counter)) + '</p></div>';
+    el.querySelectorAll('.tile').forEach(b => b.onclick = () => {
+      const i = +b.dataset.i;
+      if (S.roseTiles.indexOf(i)<0 || S.picked.indexOf(i)>=0) return;
+      S.picked.push(i); render();
+      if (S.picked.length===5){ clearTimeout(S.timer); S.timer = setTimeout(() => { S.stage='l2'; S.round++; S.open=[]; S.matched=[]; S.board = shuffle(CARDS); render(); }, 900); }
+    });
+    return;
+  }
+  if (S.stage==='l2'){
+    if (!S.board) S.board = shuffle(CARDS);
+    let cards = '';
+    S.board.forEach((c, idx) => {
+      const up = S.open.indexOf(idx)>=0 || S.matched.indexOf(idx)>=0;
+      const cls = 'card' + (up?' up':'') + (S.matched.indexOf(idx)>=0?' matched':'');
+      cards += '<button type="button" class="'+cls+'" data-i="'+idx+'" aria-label="' + (up?c.l:'كارت مقفول') + '">' + (up?glyph(c.k):'<span class="back"></span>') + '</button>';
+    });
+    el.innerHTML = '<div class="panel">' + steps()
+      + '<p class="label">' + COPY.l2.label + '</p>'
+      + '<h2 class="title">' + COPY.l2.title + '</h2>'
+      + '<p class="text">' + COPY.l2.text + '</p>'
+      + '<div class="grid">' + cards + '</div>'
+      + '<p class="count" aria-live="polite">' + (S.matched.length/2) + ' ' + COPY.l2.counter + '</p></div>';
+    el.querySelectorAll('.card').forEach(b => b.onclick = () => {
+      const i = +b.dataset.i;
+      if (S.open.length===2 || S.open.indexOf(i)>=0 || S.matched.indexOf(i)>=0) return;
+      S.open.push(i); render();
+      if (S.open.length===2){
+        const a = S.open[0], b2 = S.open[1];
+        const same = S.board[a].k === S.board[b2].k;
+        clearTimeout(S.timer);
+        S.timer = setTimeout(() => {
+          if (same) S.matched.push(a,b2);
+          S.open = []; render();
+          if (S.matched.length===6){ clearTimeout(S.timer); S.timer = setTimeout(() => { S.stage='l3'; S.taps=0; render(); }, 800); }
+        }, same?420:800);
+      }
+    });
+    return;
+  }
+  if (S.stage==='l3'){
+    el.innerHTML = '<div class="panel">' + steps()
+      + '<p class="label">' + COPY.l3.label + '</p>'
+      + '<h2 class="title">' + COPY.l3.title + '</h2>'
+      + '<p class="text">' + COPY.l3.text + '</p>'
+      + '<button type="button" class="bloom" id="bloom" aria-label="دوسي على الوردة">' + SVG.flower(132, S.taps) + '</button>'
+      + '<p class="word" aria-live="polite">' + (S.taps===0 ? COPY.l3.closed : COPY.l3.words[S.taps-1]) + '</p>'
+      + '<p class="count">' + S.taps + ' ' + COPY.l3.counter + '</p></div>';
+    document.getElementById('bloom').onclick = () => {
+      if (S.taps>=5) return;
+      S.taps++; render();
+      if (S.taps===5){ clearTimeout(S.timer); S.timer = setTimeout(() => { S.stage='done'; render(); }, 1100); }
+    };
+    return;
+  }
+  let ps = '';
+  COPY.done.letter.forEach(line => { ps += '<p>' + line + '</p>'; });
+  el.innerHTML = '<p class="done-label">' + COPY.done.label + '</p>'
+    + '<h2 class="done-heading">' + COPY.done.heading + '</h2>'
+    + '<div class="letter"><p class="to">' + COPY.done.to + '</p>' + ps + '<p class="sign">' + COPY.done.sign + '</p></div>'
+    + '<div class="flowers big" aria-hidden="true">' + SVG.flower(34)+SVG.flower(34)+SVG.flower(34) + '</div>'
+    + '<p class="ps">' + COPY.done.postscript + '</p>'
+    + '<button type="button" class="reset" id="reset">' + COPY.done.reset + '</button>';
+  document.getElementById('reset').onclick = () => {
+    clearTimeout(S.timer);
+    S.stage='start'; S.picked=[]; S.open=[]; S.matched=[]; S.taps=0; S.round++; S.board=null; S.roseTiles=[];
+    render();
+  };
+}
+render();
+</script>
+</body>
+</html>
